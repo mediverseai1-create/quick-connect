@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ScoutMock, OperatorMock, CoachMock } from "./Mocks";
+const mocks = [<ScoutMock key="s" />, <OperatorMock key="o" />, <CoachMock key="c" />];
 
 const cta = (
   <div className="mt-8 flex gap-4">
@@ -57,7 +59,7 @@ export function AgentDetail({ i }: { i: number }) {
   return (
     <section className={`${a.bg} py-20`}>
       <div className={`mx-auto grid max-w-[1400px] items-center gap-12 px-6 lg:px-14 md:grid-cols-2 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
-        <div className="flex h-80 items-center justify-center bg-white/70 text-5xl sm:text-6xl text-[var(--accent)]">✦ {a.name}</div>
+        <div className="flex justify-center rounded-lg bg-white/60 p-8">{mocks[i]}</div>
         <div>
           <h2 className="display text-5xl">{a.name}: {titles[i]}</h2>
           <p className="mt-5 text-lg leading-8">{a.body}</p>
