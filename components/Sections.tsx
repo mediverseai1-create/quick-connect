@@ -41,7 +41,7 @@ export function MeetAgents() {
       <p className="mt-4 max-w-2xl text-lg">Three specialists work in the background of every dialing session, each owning one part of the job.</p>
       <div className="mt-10 grid gap-6 md:grid-cols-3">
         {agents.map(a => (
-          <div key={a.id} className={`${a.bg} p-8`}>
+          <div key={a.id} className={`${a.bg} p-8 transition hover:-translate-y-1 hover:shadow-md`}>
             <div className="text-3xl text-[var(--accent)]">✦</div>
             <h3 className="mt-4 text-2xl font-semibold">{a.name}</h3>
             <p className="text-neutral-600">{a.job}</p>
@@ -72,13 +72,17 @@ export function AgentDetail({ i }: { i: number }) {
 }
 
 export function Loop() {
-  const steps = ["Dial", "Connect", "Review", "Improve"];
+  const steps = [["Dial", "Scout hands reps a ranked, verified list."], ["Connect", "Operator filters out voicemails and dead lines."], ["Review", "Coach scores every live conversation."], ["Improve", "Results tune tomorrow's lists and pacing."]];
   return (
     <section className="mx-auto max-w-[1400px] px-6 lg:px-14 py-20">
       <h2 className="display text-5xl sm:text-6xl">Every call makes the system smarter</h2>
       <p className="mt-4 max-w-2xl text-lg">Outcomes from each session flow back to the agents, so number quality, pacing and coaching get a little better the next day.</p>
       <div className="mt-10 grid gap-4 md:grid-cols-4">
-        {steps.map((s, i) => <div key={s} className="border border-neutral-200 p-6"><div className="mono-btn text-neutral-500">0{i + 1}</div><div className="mt-3 text-2xl">{s}</div></div>)}
+        {steps.map(([s, d], i) => (
+          <div key={s} className="relative border border-neutral-200 p-6 transition hover:-translate-y-1 hover:shadow-md">
+            <div className="mono-btn text-neutral-500">0{i + 1}</div><div className="mt-3 text-2xl font-semibold">{s}</div><p className="mt-2 text-sm text-[var(--teal)]">{d}</p>
+            {i < 3 && <span className="absolute -right-3 top-1/2 z-10 hidden -translate-y-1/2 bg-white px-1 text-neutral-400 md:block">→</span>}
+          </div>))}
       </div>
     </section>
   );
@@ -90,7 +94,7 @@ export function Integrations() {
     <section className="bg-[var(--cream)] py-20">
       <div className="mx-auto max-w-[1400px] px-6 lg:px-14">
         <h2 className="display text-5xl sm:text-6xl">Works with the stack you already run</h2>
-        <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">{tools.map(t => <div key={t} className="bg-white p-6 text-center font-medium">{t}</div>)}</div>
+        <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">{tools.map(t => <div key={t} className="bg-white p-8 text-center text-xl font-semibold tracking-tight text-neutral-700 transition hover:-translate-y-1 hover:shadow-md">{t}</div>)}</div>
         <Link href="/platform/integrations" className="mono-btn mt-8 inline-block border border-[var(--ink)] px-6 py-3">See integrations</Link>
       </div>
     </section>
@@ -104,7 +108,7 @@ export function Results() {
       <h2 className="display text-5xl sm:text-6xl">What dependable pipeline looks like</h2>
       <p className="mt-3 text-sm text-neutral-500">Illustrative targets, not customer data.</p>
       <div className="mt-10 grid gap-6 md:grid-cols-3">
-        {stats.map(([n, t]) => <div key={n} className="bg-[var(--mint)] p-8"><div className="display text-7xl">{n}</div><p className="mt-3">{t}</p></div>)}
+        {stats.map(([n, t]) => <div key={n} className="bg-[var(--mint)] p-8 transition hover:-translate-y-1 hover:shadow-md"><div className="display text-7xl">{n}</div><p className="mt-3">{t}</p></div>)}
       </div>
     </section>
   );
@@ -140,7 +144,7 @@ export function Faq() {
     <section className="mx-auto max-w-4xl px-8 py-20">
       <h2 className="display text-5xl sm:text-6xl">Need to know more?</h2>
       <div className="mt-8 divide-y divide-neutral-200 border-y border-neutral-200">
-        {faqs.map(([q, a]) => <details key={q} className="py-5"><summary className="cursor-pointer text-lg font-medium">{q}</summary><p className="mt-3 text-neutral-700">{a}</p></details>)}
+        {faqs.map(([q, a]) => <details key={q} className="py-5"><summary className="flex cursor-pointer list-none items-center justify-between text-lg font-medium">{q}<span className="ml-4 text-2xl text-neutral-400">+</span></summary><p className="mt-3 text-neutral-700">{a}</p></details>)}
       </div>
     </section>
   );
