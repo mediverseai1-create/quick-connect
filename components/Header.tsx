@@ -11,7 +11,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [mobile, setMobile] = useState(false);
   return (
-    <header className="relative border-b border-neutral-200 bg-white" onMouseLeave={() => setOpen(false)}>
+    <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white" onMouseLeave={() => setOpen(false)}>
       <div className="mx-auto flex h-[66px] max-w-[1400px] items-center justify-between px-7">
         <Link href="/" className="text-2xl font-extrabold tracking-tight sm:text-3xl">✣ quickconnect</Link>
         <nav className="hidden gap-8 text-[15px] lg:flex">
