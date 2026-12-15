@@ -10,7 +10,7 @@ export default function Pricing() {
       {plans.map(p => (<div key={p.name} className="border border-neutral-200 p-8">
         <h2 className="text-xl font-semibold">{p.name}</h2>
         <div className="my-4 text-5xl">${p.price}<span className="text-base">/mo</span></div>
-        <a href={p.link} className="mono-btn block bg-[var(--ink)] py-4 text-center text-white">Sign up</a>
+        <a href={p.link} className="mono-btn btn-primary block py-4 text-center">Sign up</a>
       </div>))}
     </div></main>);
 }

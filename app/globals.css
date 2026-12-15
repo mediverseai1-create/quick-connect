@@ -1,5 +1,9 @@
 @import "tailwindcss";
-:root { --ink:#16092b; --cream:#f5f3ef; --mint:#f0f8f1; --accent:#f2623a; }
-body { color: var(--ink); font-family: Inter, system-ui, sans-serif; background:#fff; }
-.display { font-family: "Arial Narrow", Impact, sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:-0.02em; line-height:.95; }
-.mono-btn { font-family: ui-monospace, monospace; letter-spacing:.12em; text-transform:uppercase; font-size:13px; }
+:root { --ink:#160828; --cream:#f5f3ef; --mint:#f0f8f1; --accent:#f2623a; --lime:#e6ef4f; --teal:#425f66; }
+body { color: var(--ink); font-family: var(--font-body), system-ui, sans-serif; letter-spacing:-0.01em; background:#fff; }
+.display { font-family: var(--font-display), "Arial Narrow", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:-0.01em; line-height:1; }
+.mono-btn { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; letter-spacing:.1em; text-transform:uppercase; font-size:13px; }
+.btn-primary { background:var(--ink); color:var(--lime); }
+.btn-primary:hover { background:#2a1745; }
+.btn-ghost:hover { background:var(--cream); }
+a, button { transition: background-color .15s, color .15s; }

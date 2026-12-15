@@ -33,7 +33,7 @@ export default function AuthForm({ mode }: { mode: "signin" | "signup" }) {
       <form onSubmit={submit} className="mt-8 grid gap-4">
         <input required type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Email" className="border border-neutral-300 p-3" />
         <input required minLength={6} type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" className="border border-neutral-300 p-3" />
-        <button disabled={busy} className="mono-btn bg-[var(--ink)] py-4 text-white disabled:opacity-60">{busy ? "Please wait…" : title}</button>
+        <button disabled={busy} className="mono-btn btn-primary py-4 disabled:opacity-60">{busy ? "Please wait…" : title}</button>
         {mode === "signin" && <button type="button" onClick={reset} className="text-left text-sm underline">Forgot password?</button>}
         {msg && <p className="text-sm text-red-700">{msg}</p>}
       </form>
