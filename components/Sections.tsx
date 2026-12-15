@@ -36,7 +36,7 @@ const agents = [
 
 export function MeetAgents() {
   return (
-    <section className="mx-auto max-w-[1400px] px-6 lg:px-14 py-20">
+    <section className="mx-auto max-w-[1400px] px-6 lg:px-14 py-14 lg:py-20">
       <h2 className="display text-5xl sm:text-6xl">Meet your agents.</h2>
       <p className="mt-4 max-w-2xl text-lg">Three specialists work in the background of every dialing session, each owning one part of the job.</p>
       <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -57,7 +57,7 @@ export function AgentDetail({ i }: { i: number }) {
   const a = agents[i];
   const titles = ["your agents for better phone data", "your agents for faster connections", "your agents for sharper conversations"];
   return (
-    <section className={`${a.bg} py-20`}>
+    <section className={`${a.bg} py-14 lg:py-20`}>
       <div className={`mx-auto grid max-w-[1400px] items-center gap-12 px-6 lg:px-14 md:grid-cols-2 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
         <div className="flex justify-center rounded-lg bg-white/60 p-8">{mocks[i]}</div>
         <div>
@@ -74,7 +74,7 @@ export function AgentDetail({ i }: { i: number }) {
 export function Loop() {
   const steps = [["Dial", "Scout hands reps a ranked, verified list."], ["Connect", "Operator filters out voicemails and dead lines."], ["Review", "Coach scores every live conversation."], ["Improve", "Results tune tomorrow's lists and pacing."]];
   return (
-    <section className="mx-auto max-w-[1400px] px-6 lg:px-14 py-20">
+    <section className="mx-auto max-w-[1400px] px-6 lg:px-14 py-14 lg:py-20">
       <h2 className="display text-5xl sm:text-6xl">Every call makes the system smarter</h2>
       <p className="mt-4 max-w-2xl text-lg">Outcomes from each session flow back to the agents, so number quality, pacing and coaching get a little better the next day.</p>
       <div className="mt-10 grid gap-4 md:grid-cols-4">
@@ -91,7 +91,7 @@ export function Loop() {
 export function Integrations() {
   const tools = ["Salesforce", "HubSpot", "Outreach", "Salesloft", "Slack", "Zoom", "Google Calendar", "Gong"];
   return (
-    <section className="bg-[var(--cream)] py-20">
+    <section className="bg-[var(--cream)] py-14 lg:py-20">
       <div className="mx-auto max-w-[1400px] px-6 lg:px-14">
         <h2 className="display text-5xl sm:text-6xl">Works with the stack you already run</h2>
         <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">{tools.map(t => <div key={t} className="bg-white p-8 text-center text-xl font-semibold tracking-tight text-neutral-700 transition hover:-translate-y-1 hover:shadow-md">{t}</div>)}</div>
@@ -104,11 +104,11 @@ export function Integrations() {
 export function Results() {
   const stats = [["2x", "meetings with a smaller team"], ["20%", "more meetings booked"], ["50%", "shorter ramp time"]];
   return (
-    <section className="mx-auto max-w-[1400px] px-6 lg:px-14 py-20">
+    <section className="mx-auto max-w-[1400px] px-6 lg:px-14 py-14 lg:py-20">
       <h2 className="display text-5xl sm:text-6xl">What dependable pipeline looks like</h2>
       <p className="mt-3 text-sm text-neutral-500">Illustrative targets, not customer data.</p>
       <div className="mt-10 grid gap-6 md:grid-cols-3">
-        {stats.map(([n, t]) => <div key={n} className="bg-[var(--mint)] p-8 transition hover:-translate-y-1 hover:shadow-md"><div className="display text-7xl">{n}</div><p className="mt-3">{t}</p></div>)}
+        {stats.map(([n, t]) => <div key={n} className="bg-[var(--mint)] p-8 transition hover:-translate-y-1 hover:shadow-md"><div className="display text-6xl lg:text-7xl">{n}</div><p className="mt-3">{t}</p></div>)}
       </div>
     </section>
   );
@@ -117,7 +117,7 @@ export function Results() {
 export function Enterprise() {
   const items = ["Role-based access controls", "Call consent and recording settings", "Do-not-call list enforcement", "Detailed audit trails"];
   return (
-    <section className="bg-[var(--ink)] py-20 text-white">
+    <section className="bg-[var(--ink)] py-14 lg:py-20 text-white">
       <div className="mx-auto max-w-[1400px] px-6 lg:px-14">
         <h2 className="display text-5xl sm:text-6xl">Built for enterprise. Ready at scale.</h2>
         <div className="mt-10 grid gap-4 md:grid-cols-4">{items.map(i => <div key={i} className="border border-white/30 p-6">{i}</div>)}</div>
@@ -141,7 +141,7 @@ const faqs = [
 
 export function Faq() {
   return (
-    <section className="mx-auto max-w-4xl px-8 py-20">
+    <section className="mx-auto max-w-4xl px-8 py-14 lg:py-20">
       <h2 className="display text-5xl sm:text-6xl">Need to know more?</h2>
       <div className="mt-8 divide-y divide-neutral-200 border-y border-neutral-200">
         {faqs.map(([q, a]) => <details key={q} className="py-5"><summary className="flex cursor-pointer list-none items-center justify-between text-lg font-medium">{q}<span className="ml-4 text-2xl text-neutral-400">+</span></summary><p className="mt-3 text-neutral-700">{a}</p></details>)}
@@ -152,7 +152,7 @@ export function Faq() {
 
 export function FinalCta() {
   return (
-    <section className="bg-[var(--cream)] py-20 text-center">
+    <section className="bg-[var(--cream)] py-14 lg:py-20 text-center">
       <h2 className="display text-5xl sm:text-6xl">Put your phones to work</h2>
       <div className="flex justify-center">{cta}</div>
     </section>

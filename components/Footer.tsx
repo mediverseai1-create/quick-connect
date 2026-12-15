@@ -6,9 +6,9 @@ const cols: [string, [string, string][]][] = [
 ];
 export default function Footer() {
   return (
-    <footer className="bg-[var(--ink)] px-14 py-16 text-white">
-      <div className="mx-auto grid max-w-[1400px] gap-10 md:grid-cols-4">
-        <div className="text-3xl font-extrabold">✣ quickconnect</div>
+    <footer className="bg-[var(--ink)] px-6 py-12 text-white lg:px-14 lg:py-16">
+      <div className="mx-auto grid max-w-[1400px] gap-10 grid-cols-2 md:grid-cols-4">
+        <div className="col-span-2 text-3xl font-extrabold md:col-span-1">✣ quickconnect</div>
         {cols.map(([t, links]) => (
           <div key={t}><div className="mono-btn mb-4 text-xs text-white/60">{t}</div>
             <ul className="grid gap-2">{links.map(([n, h]) => <li key={n}><Link href={h}>{n}</Link></li>)}</ul></div>
