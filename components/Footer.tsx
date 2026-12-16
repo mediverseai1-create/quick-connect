@@ -1,20 +1,13 @@
 import Link from "next/link";
-const cols: [string, [string, string][]][] = [
-  ["Product", [["Operator", "/product/operator"], ["Scout", "/product/scout"], ["Coach", "/product/coach"], ["Salesfloor", "/platform/salesfloor"], ["Integrations", "/platform/integrations"], ["International Calling", "/platform/international"], ["Security & Compliance", "/platform/security"], ["Pricing", "/pricing"]]],
-  ["Resources", [["Resources", "/resources"], ["Customers", "/customers"]]],
-  ["Company", [["About us", "/company"], ["Sign in", "/signin"], ["Sign up", "/signup"]]],
-];
+import Logo from "./Logo";
+const links = [["Scout", "/product/scout"], ["Operator", "/product/operator"], ["Coach", "/product/coach"], ["Pricing", "/pricing"], ["Resources", "/resources"], ["Security", "/security"], ["Company", "/company"]];
 export default function Footer() {
   return (
-    <footer className="bg-[var(--ink)] px-6 py-12 text-white lg:px-14 lg:py-16">
-      <div className="mx-auto grid max-w-[1400px] gap-10 grid-cols-2 md:grid-cols-4">
-        <div className="col-span-2 text-3xl font-extrabold md:col-span-1">✣ quickconnect</div>
-        {cols.map(([t, links]) => (
-          <div key={t}><div className="mono-btn mb-4 text-xs text-white/60">{t}</div>
-            <ul className="grid gap-2">{links.map(([n, h]) => <li key={n}><Link href={h}>{n}</Link></li>)}</ul></div>
-        ))}
+    <footer className="border-t border-neutral-200 px-6 py-10 lg:px-14">
+      <div className="mx-auto flex max-w-[1400px] flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <Link href="/"><Logo /></Link>
+        <nav className="flex flex-wrap gap-x-6 gap-y-2 text-[15px]">{links.map(([n, h]) => <Link key={h} href={h}>{n}</Link>)}</nav>
+        <p className="text-sm text-neutral-500">© 2026 QuickConnect</p>
       </div>
-      <p className="mx-auto mt-12 max-w-[1400px] text-sm text-white/60">© 2026 QuickConnect</p>
-    </footer>
-  );
+    </footer>);
 }

@@ -1,11 +1,16 @@
-export const products: Record<string, { name: string; tagline: string; points: string[] }> = {
-  operator: { name: "Operator", tagline: "Automation that makes every dialing session count.", points: ["Parallel dialing with smart pacing", "Automatic voicemail and gatekeeper handling", "Call notes and CRM sync without typing"] },
-  scout: { name: "Scout", tagline: "Start every session with numbers worth calling.", points: ["Verified direct dials", "Fresh contact discovery", "Prioritised call lists per rep"] },
-  coach: { name: "Coach", tagline: "Steady, measurable rep improvement at scale.", points: ["Scored call reviews", "Skill trends per rep", "Playbook suggestions after each call"] },
-};
-export const platform: Record<string, { name: string; tagline: string; points: string[] }> = {
-  salesfloor: { name: "Salesfloor", tagline: "One live view of your whole team on the phones.", points: ["Real-time rep status", "Live listen and whisper", "Daily activity leaderboards"] },
-  international: { name: "International Calling", tagline: "Reach buyers in more regions with local presence.", points: ["Local caller IDs", "Regional calling-hour rules", "Per-country call quality tracking"] },
-  integrations: { name: "Integrations", tagline: "Works with the tools your team already uses.", points: ["CRM sync", "Calendar booking", "Webhooks and exports"] },
-  security: { name: "Security & Compliance", tagline: "Built to meet your security review.", points: ["Role-based access", "Call recording consent controls", "Do-not-call list enforcement"] },
+export type Page = { name: string; headline: string; tagline: string; points: [string, string][] };
+
+export const products: Record<string, Page> = {
+  scout: { name: "Scout", headline: "Predict where pipeline will come from", tagline: "AI that ranks every account by its likelihood to advance.", points: [
+    ["Analyzes history", "Scout reads call outcomes and notes for each contact, so ranking reflects what actually happened."],
+    ["Predicts intent", "Each contact receives a score from 0 to 100 with the reasoning stated in plain language."],
+    ["Focuses capacity", "Your team works the highest-probability conversations first and stops spending hours on cold ends."]] },
+  operator: { name: "Operator", headline: "Decide the next move on every account", tagline: "AI that turns pipeline history into a specific next action.", points: [
+    ["Decides the action", "Operator recommends what to do next for each ranked contact, grounded in the latest conversation."],
+    ["Removes guesswork", "Representatives open the day with a sequenced plan instead of a spreadsheet."],
+    ["Protects revenue", "Follow-ups that would otherwise stall are surfaced with a clear reason to act."]] },
+  coach: { name: "Coach", headline: "Raise win rates on every conversation", tagline: "AI that scores calls and prescribes the skill to fix.", points: [
+    ["Analyzes each call", "Coach evaluates notes or transcripts and returns a score out of 5 with a concise summary."],
+    ["Prescribes change", "Every review names specific improvements the representative can apply on the next call."],
+    ["Scales management", "Leaders get consistent coaching coverage without sitting in on every conversation."]] },
 };

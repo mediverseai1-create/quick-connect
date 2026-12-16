@@ -52,7 +52,7 @@ export default function Calls({ calls, contacts, reviews, reload, onError }: { c
         {c.notes && <p className="mt-2 line-clamp-3 whitespace-pre-wrap text-sm">{c.notes}</p>}
         {r && <div className="mt-3 bg-[var(--mint)] p-4 text-sm"><b>AI review: {r.score} / 5</b><p className="mt-1">{r.summary}</p><ul className="mt-2 list-disc pl-5">{r.tips.map((t, i) => <li key={i}>{t}</li>)}</ul></div>}
         <div className="mt-3 flex gap-4 text-sm">
-          <button disabled={!!busy} onClick={() => review(c.id)} className="underline disabled:opacity-50">{busy === c.id ? "Reviewing…" : r ? "Review again" : "Get AI review"}</button>
+          <button disabled={!!busy} onClick={() => review(c.id)} className="underline disabled:opacity-50">{busy === c.id ? "Reviewing" : r ? "Review again" : "Get AI review"}</button>
           <button className="text-red-700" onClick={() => remove(c.id)}>Delete</button>
         </div>
       </article>);

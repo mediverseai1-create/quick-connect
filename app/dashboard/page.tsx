@@ -1,12 +1,13 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
-import { PLANS, activePlan, monthStart, paymentLinks } from "@/lib/plans";
+import { PLANS, PAID, activePlan, monthStart, checkoutUrl } from "@/lib/plans";
 import Contacts from "@/components/dashboard/Contacts";
 import Calls from "@/components/dashboard/Calls";
+import Priorities, { Ranked } from "@/components/dashboard/Priorities";
 import { Call, Contact, Review, OUTCOMES, panel, field } from "@/components/dashboard/types";
 
-const TABS = ["overview", "contacts", "calls", "billing", "settings"] as const;
+const TABS = ["overview", "priorities", "contacts", "calls", "billing", "settings"] as const;
 type Tab = (typeof TABS)[number];
 type Data = { contacts: Contact[]; calls: Call[]; reviews: Review[]; used: number; sub: { plan: string; status: string } | null };
 
@@ -17,6 +18,7 @@ export default function Dashboard() {
   const [error, setError] = useState("");
   const [password, setPassword] = useState("");
   const [saved, setSaved] = useState("");
+  const [ranked, setRanked] = useState<Ranked[]>([]);
 
   const load = useCallback(async () => {
     const [contacts, calls, reviews, usage, sub] = await Promise.all([
@@ -35,13 +37,13 @@ export default function Dashboard() {
     const t = new URLSearchParams(window.location.search).get("tab") as Tab;
     if (TABS.includes(t)) setTab(t);
     supabase.auth.getSession().then(({ data }) => {
-      if (!data.session) { window.location.href = "/signin"; return; }
+      if (!data.session) { window.location.replace("/signin" + window.location.hash); return; }
       setUser({ id: data.session.user.id, email: data.session.user.email ?? "" });
       load();
-    });
+    }).catch(() => window.location.replace("/signin"));
   }, [load]);
 
-  if (!user) return <main className="p-10">Loading…</main>;
+  if (!user) return <main className="p-10">Loading your workspace</main>;
   const { contacts, calls, reviews, used } = data;
   const plan = activePlan(data.sub);
   const connected = calls.filter(c => ["connected", "meeting_booked", "not_interested"].includes(c.outcome)).length;
@@ -50,7 +52,7 @@ export default function Dashboard() {
     return { label: d.toLocaleDateString(undefined, { weekday: "short" }), n: calls.filter(c => new Date(c.created_at).toDateString() === d.toDateString()).length };
   });
   const max = Math.max(1, ...days.map(d => d.n));
-  const stats = [["Calls today", days[6].n], ["Meetings booked", calls.filter(c => c.outcome === "meeting_booked").length], ["Connect rate", calls.length ? `${Math.round((connected / calls.length) * 100)}%` : "—"], ["Contacts", contacts.length]];
+  const stats = [["Calls today", days[6].n], ["Meetings booked", calls.filter(c => c.outcome === "meeting_booked").length], ["Connect rate", calls.length ? `${Math.round((connected / calls.length) * 100)}%` : "0%"], ["Contacts", contacts.length]];
 
   return (<main className="mx-auto grid max-w-[1400px] gap-8 px-6 py-8 lg:grid-cols-[200px_1fr]">
     <aside className="flex flex-wrap content-start gap-1 lg:grid">
@@ -67,15 +69,16 @@ export default function Dashboard() {
         </div>
         <div className={panel}><b>Outcomes</b>{Object.entries(OUTCOMES).map(([k, v]) => <div key={k} className="mt-2 flex justify-between text-sm"><span>{v}</span><span>{calls.filter(c => c.outcome === k).length}</span></div>)}</div>
       </div>}
+      {tab === "priorities" && <Priorities contacts={contacts} ranked={ranked} setRanked={setRanked} reload={load} onError={setError} />}
       {tab === "contacts" && <Contacts contacts={contacts} reload={load} onError={setError} />}
       {tab === "calls" && <Calls calls={calls} contacts={contacts} reviews={reviews} reload={load} onError={setError} />}
       {tab === "billing" && <div className="grid gap-5">
-        <div className={panel}>Current plan: <b>{PLANS[plan].name}</b><div className="mt-1 text-sm">AI reviews this month: {used} of {PLANS[plan].reviews}</div></div>
-        <div className="grid gap-4 md:grid-cols-3">{(["starter", "growth", "scale"] as const).map(id => <div key={id} className={panel}>
-          <b>{PLANS[id].name}</b><div className="my-2 text-3xl">${PLANS[id].price}/mo</div><div className="mb-4 text-sm">{PLANS[id].reviews} AI reviews a month</div>
+        <div className={panel}>Current plan: <b>{PLANS[plan].name}</b><div className="mt-1 text-sm">AI actions this month: {used} of {PLANS[plan].actions}</div></div>
+        <div className="grid gap-4 md:grid-cols-3">{PAID.map(id => <div key={id} className={panel}>
+          <b>{PLANS[id].name}</b><div className="my-2 text-3xl">${PLANS[id].price}/mo</div><div className="mb-4 text-sm">{PLANS[id].actions} AI actions a month</div>
           {plan === id ? <span className="text-sm">Your plan</span>
-            : plan === "free" && paymentLinks[id] ? <a href={`${paymentLinks[id]}?client_reference_id=${user.id}&prefilled_email=${encodeURIComponent(user.email)}`} className="mono-btn btn-primary block py-3 text-center">Upgrade</a>
-            : <span className="text-sm text-neutral-500">Contact support to change plan</span>}
+            : plan === "free" && checkoutUrl(id, user) ? <a href={checkoutUrl(id, user)!} className="mono-btn btn-primary block py-3 text-center">Sign up</a>
+            : null}
         </div>)}</div>
         <p className="text-sm text-neutral-500">Your plan changes once Stripe confirms the payment, which can take a minute.</p>
       </div>}
