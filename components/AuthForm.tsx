@@ -24,7 +24,7 @@ export default function AuthForm({ mode }: { mode: "signin" | "signup" }) {
   }
   async function reset() {
     if (!email) return setMsg("Enter your email first.");
-    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + "/signin" });
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + "/reset-password" });
     setMsg(error ? error.message : "Password reset email sent.");
   }
   return (
